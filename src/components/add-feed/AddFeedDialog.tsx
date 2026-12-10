@@ -412,7 +412,7 @@ export function AddFeedDialog({
               />
             </div>
 
-            <DialogFooter className="shrink-0 border-t border-border dark:border-white/[0.07] px-5 py-3">
+            <DialogFooter className="mx-0 mb-0 shrink-0 border-t border-border dark:border-white/[0.07] px-5 py-3">
               <Button
                 variant="ghost"
                 onClick={() => onOpenChange(false)}

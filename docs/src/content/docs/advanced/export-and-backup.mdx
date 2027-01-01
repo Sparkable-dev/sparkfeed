@@ -1,46 +1,70 @@
 ---
-title: Export and backup
-description: Protect a Sparkfeed PostgreSQL database and export user-managed feed data.
+title: Export subscriptions and back up Sparkfeed
+description: Choose between OPML and PostgreSQL, make a backup of Community Edition and test the archive in a separate database before recovery.
 ---
 
-Use OPML export for a portable list of subscriptions. Use a PostgreSQL backup to protect the complete instance, including users, workspaces, articles, reading state, shares, keys, and saved chats.
-
-Back up PostgreSQL before every application upgrade and before changing migrations.
+Use **OPML** to move feed subscriptions to another reader. Use a **PostgreSQL backup** to recover a self-hosted instance, including accounts, website sources, saved articles, favorites, reading state, shares and chats.
 
 ## Move subscriptions with OPML
 
-An OPML file contains the feed addresses, names, and folders you can take to another reader. You can export one folder or the whole workspace. Follow the steps to [import or export RSS subscriptions](/docs/features/import-export-opml/).
+In **Sources**, select **Import / export OPML**. Select the download icon beside the tabs to export the workspace. To move one folder, open its menu and select **Export this folder as OPML**.
+
+[Preview the file](/docs/features/import-export-opml/) in the destination workspace. Review skipped entries before confirming. Keep the old installation until you have checked the folders and feed counts.
 
 ## Compose backup
 
+Run these commands from the directory that contains `compose.yml`. The examples use the default `postgres` service, `sparkfeed` database and `sparkfeed` database user. Run them before an upgrade or migration.
+
+The archive contains private data. Use a protected directory outside the repository and database volume. Choose a fresh filename for each backup.
+
 ```bash
-docker compose exec -T postgres pg_dump -U sparkfeed -d sparkfeed -Fc > sparkfeed.backup
+umask 077
+archive="sparkfeed-$(date -u +%Y%m%dT%H%M%SZ).backup"
+docker compose exec -T postgres pg_dump -U sparkfeed -d sparkfeed -Fc > "$archive"
 ```
 
-Store the backup outside the Docker volume.
+Check that the dump succeeded. Save the application version and a separate, protected copy of your configuration and secrets. A database dump does not include the Compose environment file.
 
 ## Restore a Compose backup
 
-Stop the application before restoring:
+Test a trusted archive on a separate PostgreSQL instance with the same database role and a compatible PostgreSQL version. Start only its database service. In the example below, `archive` points to your backup and `sparkfeed_restore` is a **new** database.
+
+First, inspect the archive. A successful listing shows its contents. Only a test restore verifies that the data can be loaded.
 
 ```bash
-docker compose stop app
-docker compose exec -T postgres dropdb -U sparkfeed --if-exists sparkfeed
-docker compose exec -T postgres createdb -U sparkfeed sparkfeed
-docker compose exec -T postgres pg_restore -U sparkfeed -d sparkfeed --clean --if-exists < sparkfeed.backup
-docker compose start app
+docker compose exec -T postgres pg_restore --list < "$archive"
 ```
 
-Test the restored instance before deleting the previous database or backup.
+Create an empty database for the test. If creation fails because that name already exists, stop and choose a new name before restoring.
+
+```bash
+docker compose exec -T postgres createdb -U sparkfeed -T template0 sparkfeed_restore
+```
+
+Restore the archive and check the counts against the original instance at backup time.
+
+```bash
+docker compose exec -T postgres pg_restore -U sparkfeed --exit-on-error -d sparkfeed_restore < "$archive"
+docker compose exec -T postgres psql -U sparkfeed -d sparkfeed_restore \
+  -c 'SELECT count(*) AS subscriptions FROM feeds;' \
+  -c 'SELECT count(*) AS articles FROM articles;'
+```
+
+If the restore returns an error, keep the original database in service. Investigate the first error and retry in another empty database.
+
+Before a production cutover, test the matching Sparkfeed version against the restored database in isolation. Check sign-in, a known folder, a saved article and a favorite. Keep outbound email and external integrations disabled during the test. Stop writes before the final backup and retain the previous database until recovery is verified.
 
 ## Standard PostgreSQL backup
 
+For a standalone database, run [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) against the source and [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) against an empty recovery database. Use separate connection settings for each.
+
 ```bash
-pg_dump "$DATABASE_URL" -Fc > sparkfeed.backup
+pg_dump -Fc --file="$archive" "$DATABASE_URL"
+pg_restore --exit-on-error --dbname="$RESTORE_DATABASE_URL" "$archive"
 ```
 
-Restore into an empty database with `pg_restore`, then start the matching Sparkfeed version. Apply newer migrations only after the restored version works.
+Set `archive` to a protected file path before running these commands. Verify that `RESTORE_DATABASE_URL` points to the recovery database. Apply newer migrations only after you verify the restored version.
 
 ## Demo mode
 
-Demo mode stores disposable sample data in `rss-demo.db`. Delete the file to rebuild and reseed it. Do not use demo mode for durable data.
+[Demo mode](/docs/installation/demo-mode/) uses disposable SQLite data. These PostgreSQL commands apply to Community Edition outside demo mode.

@@ -1,93 +1,34 @@
 ---
-title: Custom Feeds
-description: Advanced techniques for working with custom, non-standard, and authenticated RSS feeds in SparkFeed.
+title: Follow a custom feed or a website without RSS
+description: Check a feed URL, choose a readable article listing if the site has no feed and verify the first entries in Sparkfeed.
 sidebar:
   order: 1
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+Start with the publisher’s feed address if you know it. If you only know the website, use the page that lists articles, such as its blog or newsroom.
 
-## Beyond Standard Feeds
+## Check a feed address
 
-Most websites publish standard RSS/Atom feeds you can add directly. But sometimes you'll want to follow content that doesn't have a native feed, or a feed that requires special configuration.
+1. In **Sources**, select **Add Feed**.
+2. On the **Website** tab, enter the address and select **Find**. Try `https://sparkfeed.dev/rss.xml` for the Sparkfeed blog and guides.
+3. Check the title and path. If the publisher offers several feeds, select the section you want.
+4. Choose a destination under **Add to**. Select **Add 1 feed** if you selected one feed.
+5. Open the source in the reader. Compare its newest headline with the publisher’s feed.
 
-## Finding Feed URLs
+For a repository, start with [GitHub release feeds](https://sparkfeed.dev/blog/github-releases-rss/). For a personal news search, [build and test a Google News RSS URL](https://sparkfeed.dev/guides/google-news-rss/).
 
-Not all feed URLs are obvious. Here are reliable ways to find them:
+## Follow a listing without a feed
 
-### Check the source HTML
+When Sparkfeed finds no native feed, it checks whether the site has a readable list of posts. Look for a **Page** label, an article count and a path such as `/news`.
 
-Look for `<link>` tags in the page's `<head>`:
+Select the listing yourself. Check the destination and choose **Add 1 source**. The reader collects links to published articles. Open one and compare its destination with the original listing.
 
-```bash
-curl -s https://example.com | grep -i 'application/rss\|application/atom'
-```
+If you see no usable result, try the archive or a section page. A sign-in wall, a script that loads the list after the page opens, or an unusual layout can prevent discovery. Keep private URLs and access tokens out of public subscription lists.
 
-### Common URL patterns
+## Choose the right output
 
-| Platform | Feed URL Pattern |
-|----------|-----------------|
-| WordPress | `https://site.com/feed/` |
-| Ghost | `https://site.com/rss/` or `https://site.com/rss` |
-| Substack | `https://newsletter.substack.com/feed` |
-| Medium | `https://medium.com/feed/@username` |
-| YouTube | `https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID` |
-| Reddit subreddit | `https://www.reddit.com/r/subreddit/.rss` |
-| GitHub releases | `https://github.com/user/repo/releases.atom` |
-| GitHub commits | `https://github.com/user/repo/commits/main.atom` |
+- **Read updates in Sparkfeed.** Keep the website source in your folder. The site itself still has no native feed.
+- **Move subscriptions.** [Export OPML](/docs/features/import-export-opml/) for RSS and Atom subscriptions. Website sources need separate setup in the destination reader.
+- **Watch a price or a sentence.** Use a page-change monitor. Sparkfeed looks for article links, so a change to existing text may produce no new entry.
 
-### Use a feed finder service
-
-Paste any URL into [RSS.app](https://rss.app/) or [FetchRSS](https://fetchrss.com/) to auto-detect or generate a feed.
-
-## GitHub as a Feed Source
-
-GitHub publishes atom feeds for many events, which is useful for staying on top of open-source projects:
-
-```txt
-# New releases for a repository
-https://github.com/vercel/next.js/releases.atom
-
-# Commits to a branch
-https://github.com/withastro/astro/commits/main.atom
-
-# A user's public activity
-https://github.com/dan-abramov.atom
-```
-
-## Creating Custom Feeds with FetchRSS
-
-For websites without native feeds, [FetchRSS](https://fetchrss.com/) can generate a feed by scraping the page. Paste the feed URL it generates into SparkFeed.
-
-<Aside type="note">
-  Scraping-based feeds can break if the source website changes its layout. Check periodically that your custom feeds are still working (look for the red status indicator in the sidebar).
-</Aside>
-
-## Authenticated Feeds
-
-Some feeds require authentication (e.g., private Substack newsletters). SparkFeed will support a `headers` field for custom feeds in a future release:
-
-```json
-{
-  "url": "https://private-newsletter.com/feed",
-  "headers": {
-    "Authorization": "Bearer YOUR_TOKEN"
-  }
-}
-```
-
-For now, if a feed requires authentication, you'll need to find a public mirror or use an RSS proxy service.
-
-## Feed Health Monitoring
-
-SparkFeed tracks the success/failure of every feed fetch. You can identify broken feeds by:
-
-1. Looking for red status dots (🔴) in the sidebar
-2. Opening the feed settings to see the last fetch error
-3. Testing the URL directly in your browser
-
-Common reasons a feed fails:
-- The URL has changed (check the website for a new feed link)
-- The website is temporarily down
-- The feed requires authentication
-- The server blocks automated requests (check `User-Agent` settings)
+If articles stop appearing, [check the last post and retry the source](/docs/core-concepts/feed-aggregation/#check-a-quiet-source). For a worked example, see [how to follow a website without RSS](https://sparkfeed.dev/guides/any-website-to-rss-opml/).

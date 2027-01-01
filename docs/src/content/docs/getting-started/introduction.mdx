@@ -1,12 +1,30 @@
 ---
-title: Introduction
-description: Sparkfeed Community Edition in one page.
+title: Add your first feed in Sparkfeed
+description: Set up a reading folder, subscribe to a public feed and check the first articles in your Sparkfeed workspace.
 ---
 
-Sparkfeed is a self-hosted reader and content-intelligence workspace. It follows RSS and Atom feeds and can watch sites that do not publish a feed.
+Build a **Release notes** folder and add GitHub CLI announcements to it. You can use these steps in a writable Cloud or Community Edition workspace.
 
-Community Edition includes workspaces, sharing, Spark AI, REST, API keys, and MCP under `AGPL-3.0-only`.
+The [public demo](https://demo.sparkfeed.dev) lets you read sample sources. To save your own feeds, [create an account](https://app.sparkfeed.dev/sign-up) or [install Community Edition](/docs/installation/local-setup/). If you run the server, configure [outgoing email](/docs/configuration/environment-variables/) so the first user can verify their address.
 
-Outside demo mode, Sparkfeed uses PostgreSQL and Better Auth. The first account becomes the instance owner. Later accounts need an invitation unless the operator enables public registration.
+## Check the workspace
 
-Start with the Community Edition installation guide, then configure email before inviting users. Community deployments support up to 10 registered people. Add an operator-owned AI provider key when you want Spark AI.
+Open **Sources** and check the workspace name. Choose your personal workspace for a private reading list. Choose a team workspace if colleagues should see the same sources.
+
+## Add GitHub CLI releases
+
+1. Select **Add Feed**. In **Add sources**, open **Website**.
+2. Paste `https://github.com/cli/cli/releases.atom` and select **Find**.
+3. Check the result for the `cli/cli` repository. Select that feed if it is unchecked.
+4. Under **Add to**, choose **New folder…** and enter `Release notes`.
+5. Select **Add 1 feed**.
+
+Open **Release notes** in the sidebar. Articles load in the background. Open a release to read the notes and follow the original link to GitHub.
+
+If the folder stays empty, go to **Sources**, open the feed menu and select **Fetch now**. [How refresh works](/docs/core-concepts/feed-aggregation/) explains the difference between a quiet source and a failed request.
+
+## Bring over other sources
+
+- For another repository, [build its releases feed address](https://sparkfeed.dev/blog/github-releases-rss/).
+- For a blog without a feed, [check its article listing](/docs/advanced/custom-feeds/).
+- For an existing collection, [preview an OPML import](/docs/features/import-export-opml/). You can review duplicates before saving.

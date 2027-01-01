@@ -34,7 +34,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Sparkfeed',
-			description: 'Self-hosted RSS aggregator and any-site-to-RSS crawler. Workspaces, sharing, and built-in AI.',
+			description: 'Set up Sparkfeed, follow RSS and Atom feeds, read supported website listings, and share collections with a team.',
 			// No `logo`: it is only consumed by Starlight's SiteTitle, which is only
 			// rendered by Starlight's own Header — and `components.Header` below
 			// replaces that entirely. The brand mark is inlined in Sidebar.astro.

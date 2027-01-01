@@ -1,99 +1,43 @@
 ---
-title: Folder & Feed Management
-description: Learn how to organize your RSS feeds using folders and manage them effectively in SparkFeed.
+title: Organize feeds in folders
+description: Create a folder in Sources, move subscriptions, share a collection and keep the feeds you need before removing a folder.
 sidebar:
   order: 4
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-## Overview
+Open **Sources** in the workspace you want to change. A feed belongs to one folder at a time. You can also leave it outside a folder.
 
-SparkFeed uses a two-level hierarchy to organize your content:
+## Create a folder
 
-```txt frame="none"
-📁 Technology
-  ├── 📡 CSS-Tricks
-  ├── 📡 Smashing Magazine
-  └── 📡 Hacker News
+1. Select **New folder** in the toolbar.
+2. Enter a name, such as `Competitor announcements`. Keep the folder private unless you intend to share a public link.
+3. Select **Save**. The empty folder appears in **Sources**.
+4. Open its three-dot menu and select **Add feed to this folder**. [Find a feed or website source](/docs/advanced/custom-feeds/) and add it.
 
-📁 Business
-  ├── 📡 Paul Graham's Blog
-  └── 📡 First Round Review
+## Move a feed
 
-📡 Uncategorized feed (no folder)
-```
+Open the feed’s three-dot menu, select **Move to folder**, then choose the destination. To keep the subscription outside a folder, select **No folder**. Check that the source appears in the new location.
 
-**Folders** are optional containers. Every feed can belong to a folder, or remain at the root level.
+You can also drag a source to another folder in **Sources**. To change its display name, use **Rename…** in the same menu.
 
-## Managing Folders
+## Refresh one source or a whole folder
 
-### Create a folder
+For a single source, open the feed menu and select **Fetch now**. For the entire folder, open the folder menu and select **Refresh all feeds**. [Check source health](/docs/core-concepts/feed-aggregation/#check-a-quiet-source) if the newest post is missing.
 
-1. Click **"New Folder"** in the sidebar
-2. Enter a name (e.g., "Tech", "Design", "Newsletters")
-3. Press **Enter** or click **Create**
+## Share a collection
 
-### Move a folder between readers
+For a team reading the same sources, use a [shared workspace](https://sparkfeed.dev/features/team-workspaces/). To give someone a link instead, open **Share…** in the folder or feed menu. Review the contents before turning on **Enable share link**.
 
-In **Sources**, open the folder menu. Select **Export this folder as OPML** to download its subscriptions, or **Import OPML into this folder** to preview feeds from another reader. See [import and export RSS subscriptions with OPML](/docs/features/import-export-opml/) for destination options and duplicate handling.
+A public link gives access to people outside the workspace. Test the link in a signed-out window before sending it. Turn off sharing when you no longer want the link to work.
 
-### Rename a folder
+To give someone a copy of the subscription list, select **Export this folder as OPML**. The recipient can [import the file](/docs/features/import-export-opml/) into their own reader. Later changes to your folder do not update that copy.
 
-Right-click a folder in the sidebar and select **"Rename"**, or click the pencil icon.
+## Remove a folder or feed
 
-### Delete a folder
-
-Right-click a folder and select **"Delete"**. The feeds inside the folder are **not deleted**. They move to the root level.
-
-## Managing Feeds
-
-### Add a feed
-
-1. Click **"Add Feed"** in the sidebar (or press `A`)
-2. Paste the RSS/Atom feed URL
-3. SparkFeed will auto-detect the feed title and favicon
-4. Optionally assign the feed to a folder
-5. Click **"Add Feed"**
-
-### Edit a feed
-
-Click the **⋯** menu next to any feed and select **"Edit"** to:
-- Change the display name
-- Move it to a different folder
-- Update the feed URL
-
-### Remove a feed
-
-Click the **⋯** menu and select **"Remove Feed"**. This removes the feed and all its cached articles from the database.
-
-<Aside type="caution">
-  Removing a feed also removes all its articles from the database, including any you've marked as favorites within that feed. There's no undo.
+<Aside type="caution" title="Move any sources you want to keep first">
+  **Delete folder…** removes the folder, its subfolders, their sources and cached articles. **Remove feed…** removes the selected feed and its articles, including favorites. Neither action has an undo option.
 </Aside>
 
-### Refresh a feed
-
-Click the **refresh icon** next to a feed to manually trigger a fetch of new articles.
-
-## Feed Status Indicators
-
-SparkFeed shows a small status indicator on each feed in the sidebar:
-
-| Indicator | Meaning |
-|-----------|---------|
-| Green dot | Feed fetched successfully |
-| Red dot | Feed fetch failed (check the URL) |
-| Blue dot | Feed has unread articles |
-| ⏳ Spinner | Feed is currently being fetched |
-
-## Keyboard Shortcuts
-
-| Shortcut | Action |
-|----------|--------|
-| `A` | Add a new feed |
-| `F` | Create a new folder |
-| `R` | Refresh all feeds |
-| `↑` / `↓` | Navigate between articles |
-| `Enter` | Open selected article |
-| `M` | Mark current article as read |
-| `S` | Star/favorite current article |
+Move any feeds you want to keep. Expand the folder and verify what remains before you confirm deletion. For a self-hosted instance, [back up the database](/docs/advanced/export-and-backup/) if you need to preserve reading history.
